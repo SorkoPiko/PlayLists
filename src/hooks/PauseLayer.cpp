@@ -49,8 +49,8 @@ class $modify(PLPauseLayer, PauseLayer) {
         sideMenu->updateLayout();
     }
 
-    void nextLevel(CCObject* sender) {
-        if (m_fields->m_nextLevelID != -1) GameLevelManager::sharedState()->downloadLevel(m_fields->m_nextLevelID, false);
+    void nextLevel(CCObject*) {
+        if (m_fields->m_nextLevelID != -1) GameLevelManager::sharedState()->downloadLevel(m_fields->m_nextLevelID, false, 0);
     }
 
     void levelDownloadFinished(GJGameLevel* level) {

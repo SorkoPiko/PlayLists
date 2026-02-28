@@ -29,6 +29,9 @@ class $modify(PLEndLevelLayer, EndLevelLayer) {
             });
             glm->m_levelDownloadDelegate = &m_fields->m_nextLevelDelegate;
             createButton();
+            if (!m_playLayer->m_isPracticeMode && !m_playLayer->m_startPosObject && Mod::get()->getSettingValue<bool>("autoPlay")) {
+                nextLevel(nullptr);
+            }
         }
     }
 
@@ -53,12 +56,12 @@ class $modify(PLEndLevelLayer, EndLevelLayer) {
         m_mainLayer->getChildByID("button-menu")->addChild(m_fields->m_button);
     }
 
-    void nextLevel(CCObject* sender) {
-        if (m_fields->m_nextLevelID != -1) GameLevelManager::sharedState()->downloadLevel(m_fields->m_nextLevelID, false);
+    void nextLevel(CCObject*) {
+        if (m_fields->m_nextLevelID != -1) GameLevelManager::sharedState()->downloadLevel(m_fields->m_nextLevelID, false, 0);
     }
 
     void levelDownloadFinished(GJGameLevel* level) {
-        assert(level->m_levelID.value() == m_fields->m_nextLevelID);
+        if (level->m_levelID.value() != m_fields->m_nextLevelID) return;
         const auto scene = Mod::get()->getSettingValue<bool>("levelInfo") ? LevelInfoLayer::scene(level, false) : PlayLayer::scene(level, false, false);
         CCDirector::get()->replaceScene(CCTransitionFade::create(0.5f, scene));
     }

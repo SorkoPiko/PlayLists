@@ -1,33 +1,35 @@
 {
-	"geode": "4.0.1",
+	"geode": "5.0.0",
 	"gd": {
-		"win": "2.2074",
-		"android": "2.2074",
-		"mac": "2.2074",
-		"ios": "2.2074"
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
 	},
 	"id": "sorkopiko.playlists",
 	"name": "PlayLists",
-	"version": "v1.0.3",
+	"version": "v1.0.4",
 	"developer": "SorkoPiko",
 	"description": "Allows you to play lists like playlists - one after the other",
 	"links": {
 		"source": "https://github.com/SorkoPiko/PlayLists",
 		"community": "https://discord.gg/8uPFxhxBX9"
 	},
-	"dependencies": [
-		{
-			"id": "geode.node-ids",
-			"version": ">=v1.13.2",
-			"importance": "required"
-		}
-	],
+	"dependencies": {
+		"geode.node-ids": ">=v1.23.0"
+	},
 	"settings": {
 		"levelInfo": {
 			"name": "Show Level Info",
 			"description": "Show level info before playing.",
 			"type": "bool",
 			"default": true
+		},
+		"autoPlay": {
+			"name": "Auto Play",
+			"description": "Automatically play the next level after finishing one.",
+			"type": "bool",
+			"default": false
 		}
 	}
 }
