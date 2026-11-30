@@ -1,5 +1,11 @@
 #include <Geode/modify/EndLevelLayer.hpp>
 #include <Geode/modify/GJDropDownLayer.hpp>
+#include <Geode/binding/CCMenuItemSpriteExtra.hpp>
+#include <Geode/binding/GameLevelManager.hpp>
+#include <Geode/binding/GJGameLevel.hpp>
+#include <Geode/binding/LevelInfoLayer.hpp>
+#include <Geode/binding/PlayLayer.hpp>
+#include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include "../delegates/NextLevel.hpp"
 #include "../managers/LastList.hpp"
 

@@ -1,5 +1,7 @@
 #ifndef LASTLIST_HPP
 #define LASTLIST_HPP
+#include <Geode/Prelude.hpp>
+#include <vector>
 
 using namespace geode::prelude;
 
