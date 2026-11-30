@@ -1,5 +1,8 @@
 #ifndef NEXTLEVEL_HPP
 #define NEXTLEVEL_HPP
+#include <Geode/Prelude.hpp>
+#include <Geode/binding/LevelDownloadDelegate.hpp>
+#include <functional>
 
 using namespace geode::prelude;
 

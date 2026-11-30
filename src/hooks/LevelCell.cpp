@@ -1,4 +1,6 @@
 #include <Geode/modify/LevelCell.hpp>
+#include <Geode/binding/GJLevelList.hpp>
+#include <Geode/binding/LevelListLayer.hpp>
 #include "../managers/LastList.hpp"
 
 using namespace geode::prelude;

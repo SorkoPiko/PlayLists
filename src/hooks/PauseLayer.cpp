@@ -1,4 +1,11 @@
 #include <Geode/modify/PauseLayer.hpp>
+#include <Geode/binding/CCMenuItemSpriteExtra.hpp>
+#include <Geode/binding/GameLevelManager.hpp>
+#include <Geode/binding/GameManager.hpp>
+#include <Geode/binding/GJGameLevel.hpp>
+#include <Geode/binding/LevelInfoLayer.hpp>
+#include <Geode/binding/PlayLayer.hpp>
+#include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include "../delegates/NextLevel.hpp"
 #include "../managers/LastList.hpp"
 
@@ -55,7 +62,7 @@ class $modify(PLPauseLayer, PauseLayer) {
 
     void levelDownloadFinished(GJGameLevel* level) {
         assert(level->m_levelID.value() == m_fields->m_nextLevelID);
-        const auto scene = Mod::get()->getSettingValue<bool>("levelInfo") ? LevelInfoLayer::scene(level, false) : PlayLayer::scene(level, false, false);
+        const auto scene = Mod::get()->getSettingValue<bool>("levelInfo") ? LevelInfoLayer::scene(level, false) : PlayLayer::scene(level, false);
         CCDirector::get()->replaceScene(CCTransitionFade::create(0.5f, scene));
     }
 };
