@@ -55,7 +55,7 @@ class $modify(PLPauseLayer, PauseLayer) {
 
     void levelDownloadFinished(GJGameLevel* level) {
         assert(level->m_levelID.value() == m_fields->m_nextLevelID);
-        const auto scene = Mod::get()->getSettingValue<bool>("levelInfo") ? LevelInfoLayer::scene(level, false) : PlayLayer::scene(level, false, false);
+        const auto scene = Mod::get()->getSettingValue<bool>("levelInfo") ? LevelInfoLayer::scene(level, false) : PlayLayer::scene(level, false);
         CCDirector::get()->replaceScene(CCTransitionFade::create(0.5f, scene));
     }
 };
